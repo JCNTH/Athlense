@@ -1,0 +1,41 @@
+# Secrets
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+
+# Build
+.next/
+out/
+.superpowers/
+
+# OS
+.DS_Store
+*.swp
+
+# Model checkpoints (too large for git)
+checkpoints/
+*.ckpt
+*.pt
+*.onnx
+model_cache/
+
+# Large test video (>50MB, GitHub warning threshold)
+test_clips/acl_soccer/Jamal Musiala Severe Leg Injury - Doctor Explains.mp4
+
+# Vendored upstream .git directories (sam3, sam-3d-body)
+sam3/.git/
+sam-3d-body/.git/
+
+# Temp
+tmp/
+*.tmp
+inference_cache.pkl
+
+# IDE
+.vscode/
+.idea/

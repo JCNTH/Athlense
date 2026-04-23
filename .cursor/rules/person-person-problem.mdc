@@ -1,0 +1,42 @@
+---
+description: Active pain point — person-person collision in SAM 3D pipeline. Reference when touching tracking, inference, or interaction detection.
+alwaysApply: false
+---
+
+# Active Pain Point: Person-Person Collision
+
+When working on anything that touches inference, tracking, biomechanics, or interaction detection, read:
+- [docs/PERSON_PERSON_PROBLEM.md](../docs/PERSON_PERSON_PROBLEM.md) — full failure-mode breakdown with code citations
+- [docs/MASK_CONDITIONING_AND_PLAN.md](../docs/MASK_CONDITIONING_AND_PLAN.md) — mask viability + revised implementation plan
+
+## Core facts to remember
+
+1. **SAM 3D Body accepts masks** ([sam-3d-body/sam_3d_body/sam_3d_body_estimator.py:68-148](../sam-3d-body/sam_3d_body/sam_3d_body_estimator.py)) but our backend passes `human_segmentor=None` everywhere. Not a bug — we just haven't wired it up yet.
+2. **Masks do NOT fix the detection drop.** Our dominant failure is vitdet NMS (thr=0.3) suppressing one of two overlapping bboxes. Masks are consumed AFTER detection.
+3. **SAM 3D is top-down per-crop** — no cross-person attention, no collision loss, no depth-ordering constraint. Meshes can interpenetrate.
+4. **Per-person `cam_t` is weak-perspective** (CLIFF-style). NOT co-registered in a shared metric world frame. Inter-person distances in `interaction_detector.py` are approximate at best.
+5. **Joint-index mismatch:** `infer_and_render.py` returns MHR70 keypoints; `biomechanics.py` hardcodes SMPL-X indices. Main pipeline angles are currently wrong. Correct mapping exists at [backend/main.py:1961-1963](../backend/main.py).
+6. **Tracker is stub IoU greedy matcher.** Swaps IDs on overlap frames. Schema names `"bot-sort"` but implementation is absent. Use `boxmot` for the real thing.
+
+## Remote GPU quick reference
+
+- Persistent FastAPI on `172.24.56.10:8001`, PID warm with model in 8 GB VRAM.
+- Conda env `sam_3d_body` on `/home/cmumbl/Software/anaconda3/` (NOT `~/anaconda3` as docs imply).
+- Disk 96% full. Do NOT download large checkpoints without cleanup.
+- SAM2 / SAM3 NOT installed yet.
+
+## Fix ordering (do not skip steps)
+
+1. Fix joint indices in biomechanics.py (½ day) — free, unblocks baseline measurements
+2. External YOLO11x detector with `iou=0.5` before SAM 3D, pass explicit bboxes (2-3 days) — the MAIN fix
+3. SAM2 mask conditioning (2 days) — quality refinement, not recall fix
+4. BoT-SORT tracker via `boxmot` (3 days)
+5. Interaction-detector smoothing + closing-speed clamp ≤10 m/s (1 day)
+
+Deferred: PromptHMR migration, Harmony4D fine-tune, full RANSAC ground-plane, ReID.
+
+## When writing code in this area
+
+- Always gate changes behind feature flags (`USE_EXTERNAL_DETECTOR`, `USE_SAM2_MASKS`, `USE_BOTSORT`) so rollback is trivial.
+- Always include contact-frame regression cases: Neymar tackle, slide tackle (horizontal body), header with 3+ players, goalkeeper dive, single-person sanity.
+- Log per-frame `detections_pre_nms`, `detections_post_nms`, `meshes_returned` — this single line disambiguates "NMS drop" vs "HMR failure".

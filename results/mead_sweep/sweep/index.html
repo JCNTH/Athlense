@@ -1,0 +1,233 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Athlense per-frame sweep — /tmp/athlense-ab/clip_4f34gf.mp4</title>
+  <style>
+    body { font: 13px/1.4 -apple-system, Inter, sans-serif; margin: 0; background: #f4f3ee; color: #222; }
+    .topbar { padding: 14px 20px; background: #fafaf7; border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .flex { display: flex; height: calc(100vh - 56px); }
+    .list { flex: 0 0 420px; overflow: auto; border-right: 1px solid rgba(0,0,0,0.06); background: #fafaf7; }
+    .view { flex: 1; overflow: auto; padding: 18px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 6px 8px; border-bottom: 1px solid rgba(0,0,0,0.04); text-align: left; font-variant-numeric: tabular-nums; }
+    th { position: sticky; top: 0; background: #eee9dc; }
+    tr:hover { background: #f0ecde; }
+    .idx { font-family: 'JetBrains Mono', monospace; color: #4f5d75; }
+    img { max-width: 100%; display: block; margin: 6px 0 14px; border: 1px solid rgba(0,0,0,0.08); }
+    h2 { font-size: 14px; margin: 18px 0 4px; color: #4f5d75; text-transform: uppercase; letter-spacing: 0.08em; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .empty { color: #999; padding: 40px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <b>Athlense per-frame sweep</b> — /tmp/athlense-ab/clip_4f34gf.mp4 —
+    18 frames processed (stride 10) — 640×360
+  </div>
+  <div class="flex">
+    <div class="list">
+      <table>
+        <thead>
+          <tr>
+            <th>frame</th><th>yolo kept/raw</th><th>sam2 masks</th>
+            <th>no-mask (ms)</th><th>with-mask (ms)</th><th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="f0000">
+            <td class="idx">0</td>
+            <td>2/2</td>
+            <td>2</td>
+            <td>2 (1338ms)</td>
+            <td>2 (419ms)</td>
+            <td><a href="#f0000" onclick="show('0000')">view</a></td>
+          </tr>
+        
+          <tr id="f0010">
+            <td class="idx">10</td>
+            <td>2/2</td>
+            <td>2</td>
+            <td>2 (420ms)</td>
+            <td>2 (419ms)</td>
+            <td><a href="#f0010" onclick="show('0010')">view</a></td>
+          </tr>
+        
+          <tr id="f0020">
+            <td class="idx">20</td>
+            <td>2/2</td>
+            <td>2</td>
+            <td>2 (421ms)</td>
+            <td>2 (422ms)</td>
+            <td><a href="#f0020" onclick="show('0020')">view</a></td>
+          </tr>
+        
+          <tr id="f0030">
+            <td class="idx">30</td>
+            <td>2/2</td>
+            <td>2</td>
+            <td>2 (419ms)</td>
+            <td>2 (422ms)</td>
+            <td><a href="#f0030" onclick="show('0030')">view</a></td>
+          </tr>
+        
+          <tr id="f0040">
+            <td class="idx">40</td>
+            <td>2/2</td>
+            <td>2</td>
+            <td>2 (419ms)</td>
+            <td>2 (423ms)</td>
+            <td><a href="#f0040" onclick="show('0040')">view</a></td>
+          </tr>
+        
+          <tr id="f0050">
+            <td class="idx">50</td>
+            <td>2/2</td>
+            <td>2</td>
+            <td>2 (419ms)</td>
+            <td>2 (420ms)</td>
+            <td><a href="#f0050" onclick="show('0050')">view</a></td>
+          </tr>
+        
+          <tr id="f0060">
+            <td class="idx">60</td>
+            <td>2/2</td>
+            <td>2</td>
+            <td>2 (420ms)</td>
+            <td>2 (421ms)</td>
+            <td><a href="#f0060" onclick="show('0060')">view</a></td>
+          </tr>
+        
+          <tr id="f0070">
+            <td class="idx">70</td>
+            <td>2/3</td>
+            <td>2</td>
+            <td>2 (421ms)</td>
+            <td>2 (420ms)</td>
+            <td><a href="#f0070" onclick="show('0070')">view</a></td>
+          </tr>
+        
+          <tr id="f0080">
+            <td class="idx">80</td>
+            <td>2/2</td>
+            <td>2</td>
+            <td>2 (420ms)</td>
+            <td>2 (426ms)</td>
+            <td><a href="#f0080" onclick="show('0080')">view</a></td>
+          </tr>
+        
+          <tr id="f0090">
+            <td class="idx">90</td>
+            <td>2/3</td>
+            <td>2</td>
+            <td>2 (421ms)</td>
+            <td>2 (423ms)</td>
+            <td><a href="#f0090" onclick="show('0090')">view</a></td>
+          </tr>
+        
+          <tr id="f0100">
+            <td class="idx">100</td>
+            <td>2/3</td>
+            <td>2</td>
+            <td>2 (421ms)</td>
+            <td>2 (421ms)</td>
+            <td><a href="#f0100" onclick="show('0100')">view</a></td>
+          </tr>
+        
+          <tr id="f0110">
+            <td class="idx">110</td>
+            <td>2/3</td>
+            <td>2</td>
+            <td>2 (420ms)</td>
+            <td>2 (419ms)</td>
+            <td><a href="#f0110" onclick="show('0110')">view</a></td>
+          </tr>
+        
+          <tr id="f0120">
+            <td class="idx">120</td>
+            <td>2/3</td>
+            <td>2</td>
+            <td>2 (420ms)</td>
+            <td>2 (416ms)</td>
+            <td><a href="#f0120" onclick="show('0120')">view</a></td>
+          </tr>
+        
+          <tr id="f0130">
+            <td class="idx">130</td>
+            <td>2/3</td>
+            <td>2</td>
+            <td>2 (422ms)</td>
+            <td>2 (417ms)</td>
+            <td><a href="#f0130" onclick="show('0130')">view</a></td>
+          </tr>
+        
+          <tr id="f0140">
+            <td class="idx">140</td>
+            <td>2/3</td>
+            <td>2</td>
+            <td>2 (420ms)</td>
+            <td>2 (419ms)</td>
+            <td><a href="#f0140" onclick="show('0140')">view</a></td>
+          </tr>
+        
+          <tr id="f0150">
+            <td class="idx">150</td>
+            <td>2/3</td>
+            <td>2</td>
+            <td>2 (419ms)</td>
+            <td>2 (419ms)</td>
+            <td><a href="#f0150" onclick="show('0150')">view</a></td>
+          </tr>
+        
+          <tr id="f0160">
+            <td class="idx">160</td>
+            <td>2/3</td>
+            <td>2</td>
+            <td>2 (418ms)</td>
+            <td>2 (414ms)</td>
+            <td><a href="#f0160" onclick="show('0160')">view</a></td>
+          </tr>
+        
+          <tr id="f0170">
+            <td class="idx">170</td>
+            <td>2/3</td>
+            <td>2</td>
+            <td>2 (420ms)</td>
+            <td>2 (418ms)</td>
+            <td><a href="#f0170" onclick="show('0170')">view</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="view" id="view">
+      <div class="empty">← pick a frame</div>
+    </div>
+  </div>
+  <script>
+    function show(fstr) {
+      const base = 'frames/' + fstr + '/';
+      document.getElementById('view').innerHTML = `
+        <h2>Frame ${parseInt(fstr,10)} — pipeline stages</h2>
+        <h2>1. Input</h2>
+        <img src="${base}input.jpg">
+        <h2>2. YOLO11x bboxes (kept after min-height filter)</h2>
+        <img src="${base}yolo_bboxes.jpg">
+        <h2>3. SAM2 masks overlaid</h2>
+        <img src="${base}mask_overlay.jpg" onerror="this.style.display='none'">
+        <h2>4. SAM 3D Body — NO MASK vs WITH MASK</h2>
+        <div class="row">
+          <img src="${base}no_mask_mesh.jpg">
+          <img src="${base}with_mask_mesh.jpg">
+        </div>
+        <h2>5. Side-by-side</h2>
+        <img src="${base}side_by_side.jpg">
+        <h2>summary.json</h2>
+        <pre><code id="js"></code></pre>
+      `;
+      fetch(base + 'summary.json').then(r => r.text()).then(t => {
+        document.getElementById('js').textContent = t;
+      });
+    }
+  </script>
+</body>
+</html>

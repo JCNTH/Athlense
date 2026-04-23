@@ -1,0 +1,53 @@
+[
+  {
+    "name": "rodrygo_getafe_live",
+    "primary_reviewer": "jt",
+    "secondary_reviewer": "jt2",
+    "seed_confirms_target_athlete": true,
+    "identity_checks": {
+      "seed_frame": true,
+      "mid_frame": true,
+      "last_frame": true,
+      "post_overlap_checks": []
+    },
+    "injured_side_consensus": "right",
+    "view_consensus": "live",
+    "phase_consensus": "IC_to_IF",
+    "usable_for_metrics": true,
+    "notes": "Seed clearly centers the target athlete and lower limb remains visible."
+  },
+  {
+    "name": "aspetar_crowded_case",
+    "primary_reviewer": "jt",
+    "secondary_reviewer": "jt2",
+    "seed_confirms_target_athlete": true,
+    "identity_checks": {
+      "seed_frame": true,
+      "mid_frame": false,
+      "last_frame": false,
+      "post_overlap_checks": [false]
+    },
+    "injured_side_consensus": "unknown",
+    "view_consensus": "replay",
+    "phase_consensus": "IC_to_IF",
+    "usable_for_metrics": false,
+    "notes": "Crowding and replay transition make this a likely limited or poor clip."
+  },
+  {
+    "name": "rodrygo_cut_failure_case",
+    "primary_reviewer": "jt",
+    "secondary_reviewer": "jt2",
+    "seed_confirms_target_athlete": true,
+    "identity_checks": {
+      "seed_frame": true,
+      "mid_frame": false,
+      "last_frame": false,
+      "post_overlap_checks": []
+    },
+    "injured_side_consensus": "right",
+    "view_consensus": "unclear",
+    "phase_consensus": "IC_to_IF",
+    "usable_for_metrics": false,
+    "notes": "Use as a failure probe rather than a quantitative clip."
+  }
+]

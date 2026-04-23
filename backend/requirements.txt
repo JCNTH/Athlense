@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+supabase
+anthropic
+httpx
+opencv-python-headless
+numpy
+yt-dlp
+slowapi
+pydantic

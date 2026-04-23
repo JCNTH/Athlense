@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"path": "../../VLM-RC-1"
+		},
+		{
+			"path": "../../isaacgym"
+		}
+	],
+	"settings": {}
+}

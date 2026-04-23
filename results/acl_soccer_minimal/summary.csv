@@ -1,0 +1,4 @@
+clip,scenario_tag,window_frames,fit_quality,failure_reason,candidate_frame,peak_knee_valgus,min_knee_flexion,risk_event_count,takeaway
+rodrygo_getafe_live,pressing_tackling_clear_1v1,120:145,poor,track_lost,120,156.74,20.58,0,Window was not reliable enough for quantitative interpretation.
+aspetar_crowded_case,crowded_replay_occlusion,250:275,poor,track_lost,250,164.24,51.99,0,Window was not reliable enough for quantitative interpretation.
+rodrygo_cut_failure_case,camera_change_failure_probe,60:82,poor,track_lost,60,159.44,70.37,0,Window was not reliable enough for quantitative interpretation.
